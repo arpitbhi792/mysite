@@ -2,72 +2,64 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>BlackListedScripts | Capillary OTP Test Suite</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>BlackListedScripts | Capillary Mobile OTP Test</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background: linear-gradient(135deg, #0a0e1a 0%, #0f1322 100%);
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, monospace;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             min-height: 100vh;
-            padding: 1.5rem;
+            padding: 1rem;
         }
 
-        /* main container */
         .container {
-            max-width: 550px;
+            max-width: 500px;
             margin: 0 auto;
         }
 
-        /* header blacklisted */
         .black-header {
             text-align: center;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
         }
 
         .black-header h1 {
-            font-size: 1.6rem;
-            letter-spacing: 2px;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
             color: #00ff9d;
             text-shadow: 0 0 8px rgba(0,255,157,0.4);
             font-weight: 700;
-            font-family: monospace;
             background: #000000aa;
             display: inline-block;
-            padding: 0.2rem 1.2rem;
+            padding: 0.3rem 1rem;
             border-radius: 40px;
-            backdrop-filter: blur(4px);
         }
 
-        /* scrolling points bar */
         .points-scroll {
             background: #000000cc;
-            backdrop-filter: blur(8px);
             border-radius: 60px;
-            padding: 0.7rem 1rem;
-            margin-bottom: 2rem;
+            padding: 0.5rem 0.8rem;
+            margin-bottom: 1.5rem;
             overflow: hidden;
             border: 1px solid rgba(0,255,157,0.3);
-            box-shadow: 0 0 10px rgba(0,255,157,0.1);
         }
 
         .scroll-text {
             white-space: nowrap;
             display: inline-block;
             animation: scrollPoints 12s linear infinite;
-            font-size: 1rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            font-family: monospace;
-            letter-spacing: 1px;
         }
 
         .scroll-text span {
-            margin-right: 3rem;
+            margin-right: 2rem;
             color: #ffd966;
         }
 
@@ -80,27 +72,24 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* brand buttons row - clean and compact */
         .brand-row {
             display: flex;
-            gap: 0.8rem;
+            gap: 0.6rem;
             justify-content: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             flex-wrap: wrap;
         }
 
         .brand-btn {
             background: #1e1f2c;
             border: 1.5px solid #2d2f3e;
-            padding: 0.6rem 1.3rem;
+            padding: 0.5rem 1rem;
             border-radius: 60px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 600;
+            font-size: 0.8rem;
             cursor: pointer;
             transition: all 0.2s ease;
             color: #cbd5e6;
-            font-family: monospace;
-            letter-spacing: 0.5px;
         }
 
         .brand-btn.active {
@@ -110,19 +99,16 @@
             box-shadow: 0 0 8px rgba(0,255,157,0.3);
         }
 
-        /* main card */
         .test-card {
             background: #0f111edd;
             backdrop-filter: blur(12px);
-            border-radius: 32px;
-            padding: 1.8rem 1.5rem;
+            border-radius: 28px;
+            padding: 1.5rem;
             border: 1px solid #2a2e42;
-            box-shadow: 0 20px 35px -12px black;
         }
 
-        /* mobile entry */
         .mobile-area {
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .prefix-box {
@@ -131,84 +117,78 @@
             gap: 8px;
             background: #090c15;
             border-radius: 60px;
-            padding: 0.2rem 0.2rem 0.2rem 1rem;
+            padding: 0.15rem 0.15rem 0.15rem 1rem;
             border: 1px solid #2a2f42;
+            margin-bottom: 0.8rem;
         }
 
         .prefix-code {
             font-weight: 800;
             color: #00ff9d;
-            font-size: 1.1rem;
-            font-family: monospace;
+            font-size: 1rem;
         }
 
         .mobile-input {
             flex: 1;
             background: transparent;
             border: none;
-            padding: 0.9rem 0.5rem;
+            padding: 0.8rem 0.5rem;
             color: white;
-            font-size: 1rem;
-            font-family: monospace;
+            font-size: 0.95rem;
             outline: none;
-        }
-
-        .mobile-input::placeholder {
-            color: #4a4f6e;
         }
 
         .submit-main-btn {
             width: 100%;
             background: linear-gradient(95deg, #00c48a, #00a16f);
             border: none;
-            padding: 0.9rem;
+            padding: 0.8rem;
             border-radius: 60px;
-            font-weight: 800;
-            font-size: 1rem;
+            font-weight: 700;
+            font-size: 0.95rem;
             color: black;
-            font-family: monospace;
             cursor: pointer;
             transition: 0.2s;
-            margin-top: 0.5rem;
-            letter-spacing: 1px;
         }
 
-        .submit-main-btn:hover {
-            transform: scale(0.98);
-            background: #00d492;
+        .submit-main-btn:active {
+            transform: scale(0.97);
         }
 
-        /* otp section (hidden initially) */
+        .submit-main-btn:disabled {
+            opacity: 0.6;
+            transform: none;
+        }
+
         .otp-section {
-            margin-top: 1.8rem;
+            margin-top: 1.5rem;
             border-top: 1px dashed #2a2f42;
-            padding-top: 1.5rem;
+            padding-top: 1.2rem;
             display: none;
         }
 
         .otp-label {
             color: #9ca3cf;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             margin-bottom: 0.5rem;
             display: block;
-            font-family: monospace;
         }
 
         .otp-flex {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .otp-input {
             flex: 1;
             background: #090c15;
             border: 1px solid #2d3048;
-            padding: 0.9rem;
+            padding: 0.8rem;
             border-radius: 60px;
             color: white;
             font-size: 1rem;
-            font-family: monospace;
             text-align: center;
             letter-spacing: 4px;
             outline: none;
@@ -217,13 +197,11 @@
         .otp-submit-btn {
             background: #2d3e6e;
             border: none;
-            padding: 0.9rem 1.5rem;
+            padding: 0.8rem 1.2rem;
             border-radius: 60px;
-            font-weight: bold;
+            font-weight: 600;
             color: white;
-            font-family: monospace;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .otp-submit-btn:disabled {
@@ -232,21 +210,20 @@
         }
 
         .message-console {
-            margin-top: 1.8rem;
+            margin-top: 1.5rem;
             background: #05070ecc;
             border-radius: 20px;
-            padding: 1rem;
-            font-family: monospace;
-            font-size: 0.75rem;
+            padding: 0.8rem;
+            font-size: 0.7rem;
             color: #b9c3e6;
             border-left: 3px solid #00ff9d;
-            max-height: 200px;
+            max-height: 250px;
             overflow-y: auto;
+            word-break: break-word;
         }
 
         .msg-line {
             margin-bottom: 6px;
-            word-break: break-word;
             line-height: 1.4;
         }
 
@@ -262,19 +239,32 @@
             color: #6cc3ff;
         }
 
-        hr {
-            border-color: #252a3f;
-            margin: 8px 0;
+        .loading-spinner {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #00ff9d;
+            animation: spin 0.6s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
         }
 
-        button {
-            font-family: monospace;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .retry-note {
+            font-size: 0.65rem;
+            color: #ffaa44;
+            margin-top: 8px;
+            text-align: center;
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <!-- top: BlackListedScripts + scrolling points -->
     <div class="black-header">
         <h1>BlackListedScripts</h1>
     </div>
@@ -289,16 +279,13 @@
         </div>
     </div>
 
-    <!-- brand selection row (line by line, clean) -->
     <div class="brand-row">
         <button data-brand="ARROW" data-apiver="mobile/v2/api/customer/add" data-store="arrow.cred.store.1" data-device="arrow123" data-origin="https://arrow.capillarytech.com" class="brand-btn active">🔹 ARROW</button>
         <button data-brand="CK" data-apiver="b2c/x/neo/customer/add" data-store="ck.cred.store.1" data-device="ckcred123" data-origin="https://ck.capillarytech.com" class="brand-btn">🔸 CK</button>
         <button data-brand="PETERENGLAND" data-apiver="mobile/v2/api/customer/add" data-store="PETERENGLAND123.cred.store.1" data-device="PETERENGLAND123" data-origin="https://arrow.capillarytech.com" class="brand-btn">🧥 PETER ENGLAND</button>
     </div>
 
-    <!-- main test card -->
     <div class="test-card">
-        <!-- mobile entry -->
         <div class="mobile-area">
             <div class="prefix-box">
                 <span class="prefix-code">+91</span>
@@ -307,24 +294,23 @@
             <button id="sendOtpMainBtn" class="submit-main-btn">📨 SEND OTP</button>
         </div>
 
-        <!-- otp section (hidden until OTP sent) -->
         <div id="otpSection" class="otp-section">
             <label class="otp-label">🔐 ENTER OTP RECEIVED ON MOBILE</label>
             <div class="otp-flex">
-                <input type="text" id="otpCode" class="otp-input" placeholder="123456" maxlength="6" autocomplete="off">
+                <input type="text" id="otpCode" class="otp-input" placeholder="123456" maxlength="6" autocomplete="off" inputmode="numeric">
                 <button id="submitOtpBtn" class="otp-submit-btn" disabled>✓ VERIFY</button>
             </div>
         </div>
 
-        <!-- console messages (only success / invalid / registration logs) -->
         <div id="consoleBox" class="message-console">
-            <div class="msg-line info-msg">⚡ Ready — select brand, enter mobile, click SEND OTP</div>
+            <div class="msg-line info-msg">⚡ Mobile optimized | Select brand → Send OTP</div>
         </div>
+        <div class="retry-note" id="retryNote" style="display: none;">⚠️ If verification fails, tap "Send OTP" again to retry</div>
     </div>
 </div>
 
 <script>
-    // ------------------- STATE -------------------
+    // Mobile-optimized configuration with retry logic and better error handling
     let currentBrandConfig = {
         brand: "ARROW",
         apiPath: "mobile/v2/api/customer/add",
@@ -333,39 +319,57 @@
         origin: "https://arrow.capillarytech.com",
         baseUrl: "https://apac.api.capillarytech.com"
     };
+    
     let currentSessionId = null;
     let currentAuthToken = null;
     let mobileFull = "";
     let otpSentSuccess = false;
     let generatedRandom = { firstname: "", lastname: "", email: "" };
+    let isLoading = false;
 
-    // DOM elements
     const sendOtpBtn = document.getElementById("sendOtpMainBtn");
     const otpSection = document.getElementById("otpSection");
     const otpInput = document.getElementById("otpCode");
     const submitOtpBtn = document.getElementById("submitOtpBtn");
     const mobileInput = document.getElementById("mobileNumber");
     const consoleBox = document.getElementById("consoleBox");
+    const retryNote = document.getElementById("retryNote");
 
-    // Helper: console message (only show validation / success / failure)
     function addConsoleMsg(message, type = "info") {
         const msgDiv = document.createElement("div");
         msgDiv.className = `msg-line ${type === "error" ? "error-msg" : (type === "success" ? "success-msg" : "info-msg")}`;
         msgDiv.innerText = message;
         consoleBox.appendChild(msgDiv);
         consoleBox.scrollTop = consoleBox.scrollHeight;
-        // keep last 30 messages max
-        while (consoleBox.children.length > 35) {
+        while (consoleBox.children.length > 40) {
             consoleBox.removeChild(consoleBox.firstChild);
         }
     }
 
-    function clearTempMsgs() {
-        // don't clear all, just keep first static line? we keep fresh look but no need to clear everything
-        // better: keep last but we'll just leave as is, we add new msgs.
+    function setLoading(btn, loading) {
+        if (loading) {
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+            const originalText = btn.innerText;
+            btn.setAttribute("data-original", originalText);
+            btn.innerText = "⏳ LOADING...";
+        } else {
+            btn.disabled = false;
+            btn.style.opacity = "1";
+            const original = btn.getAttribute("data-original");
+            if (original) btn.innerText = original;
+            else if (btn === sendOtpBtn) btn.innerText = "📨 SEND OTP";
+            else if (btn === submitOtpBtn) btn.innerText = "✓ VERIFY";
+        }
     }
 
-    // generate random details based on brand (mirror python)
+    function getFullMobile() {
+        let raw = mobileInput.value.trim();
+        raw = raw.replace(/\D/g, '');
+        if (raw.startsWith("91")) return raw;
+        else return "91" + raw;
+    }
+
     function generateRandomDetails() {
         let firstNames, lastNames;
         const brand = currentBrandConfig.brand;
@@ -373,8 +377,8 @@
             firstNames = ["Aarav", "Vihaan", "Vivaan", "Ananya", "Diya", "Aaradhya", "Reyansh", "Sai", "Arjun", "Kabir"];
             lastNames = ["Sharma", "Verma", "Gupta", "Kumar", "Singh", "Patel", "Reddy", "Malhotra", "Mehta", "Joshi"];
         } else if (brand === "PETERENGLAND") {
-            firstNames = ["Aarav", "Vihaan", "Vivaan", "Ananya", "Diya", "Reyansh", "James", "John", "William", "David", "Richard", "Kabir", "Rohan", "Siddharth"];
-            lastNames = ["Sharma", "Verma", "Gupta", "Kumar", "Singh", "Patel", "Smith", "Johnson", "Brown", "Taylor", "Malhotra", "Mehta", "Joshi"];
+            firstNames = ["Aarav", "Vihaan", "Vivaan", "Ananya", "Diya", "Reyansh", "James", "John", "William", "David", "Richard"];
+            lastNames = ["Sharma", "Verma", "Gupta", "Kumar", "Singh", "Patel", "Smith", "Johnson", "Brown", "Taylor"];
         } else {
             firstNames = ["Aarav", "Vihaan", "Vivaan", "Ananya", "Diya", "Aaradhya", "Reyansh", "Sai", "Arjun", "Kabir", "Rohan", "Siddharth"];
             lastNames = ["Sharma", "Verma", "Gupta", "Kumar", "Singh", "Patel", "Reddy", "Malhotra", "Mehta", "Joshi"];
@@ -386,14 +390,6 @@
         return { firstname, lastname, email };
     }
 
-    function getFullMobile() {
-        let raw = mobileInput.value.trim();
-        raw = raw.replace(/\D/g, '');
-        if (raw.startsWith("91")) return raw;
-        else return "91" + raw;
-    }
-
-    // reset OTP UI
     function resetOtpFlow() {
         currentSessionId = null;
         currentAuthToken = null;
@@ -401,53 +397,70 @@
         otpInput.value = "";
         submitOtpBtn.disabled = true;
         otpSection.style.display = "none";
+        retryNote.style.display = "none";
     }
 
-    // Step 1 + 2: send OTP (session + generate)
+    // Fetch with timeout for mobile
+    async function fetchWithTimeout(url, options, timeout = 30000) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeout);
+        try {
+            const response = await fetch(url, { ...options, signal: controller.signal });
+            clearTimeout(id);
+            return response;
+        } catch (error) {
+            clearTimeout(id);
+            throw error;
+        }
+    }
+
     async function handleSendOtp() {
+        if (isLoading) return;
+        isLoading = true;
+        setLoading(sendOtpBtn, true);
+        
         const fullMobile = getFullMobile();
         if (!fullMobile || fullMobile.length < 12) {
-            addConsoleMsg("❌ Invalid mobile number! Enter 10 digits after +91 (e.g., 9755356389)", "error");
+            addConsoleMsg("❌ Invalid mobile number! Enter 10 digits after +91", "error");
+            setLoading(sendOtpBtn, false);
+            isLoading = false;
             return;
         }
         mobileFull = fullMobile;
         addConsoleMsg(`📡 [${currentBrandConfig.brand}] Sending OTP to +${mobileFull} ...`, "info");
         
-        // reset any previous OTP state
         resetOtpFlow();
-        otpSection.style.display = "block";
         
         const base = currentBrandConfig.baseUrl;
-        // Step 1: token/generate -> sessionId
         try {
+            // Step 1: Get sessionId
             const tokenPayload = {
                 brand: currentBrandConfig.brand,
                 deviceId: currentBrandConfig.deviceId,
                 identifierType: "MOBILE",
                 identifierValue: mobileFull
             };
-            const sessionResp = await fetch(`${base}/auth/v1/token/generate`, {
+            
+            const sessionResp = await fetchWithTimeout(`${base}/auth/v1/token/generate`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify(tokenPayload),
                 mode: "cors"
-            });
+            }, 15000);
+            
             const sessionData = await sessionResp.json();
             if (!sessionResp.ok) {
-                addConsoleMsg(`❌ Session error: ${JSON.stringify(sessionData).substring(0, 120)}`, "error");
-                otpSection.style.display = "none";
-                return;
+                throw new Error(`Session failed: ${JSON.stringify(sessionData).substring(0, 100)}`);
             }
+            
             const sessionId = sessionData?.user?.sessionId;
             if (!sessionId) {
-                addConsoleMsg(`❌ Failed to get sessionId. Response: ${JSON.stringify(sessionData).substring(0, 100)}`, "error");
-                otpSection.style.display = "none";
-                return;
+                throw new Error("No sessionId in response");
             }
             currentSessionId = sessionId;
-            addConsoleMsg(`✅ SessionId acquired`, "success");
+            addConsoleMsg(`✅ Session acquired`, "success");
             
-            // Step 2: generate OTP
+            // Step 2: Generate OTP
             const otpGenPayload = {
                 brand: currentBrandConfig.brand,
                 deviceId: currentBrandConfig.deviceId,
@@ -455,39 +468,50 @@
                 identifierType: "MOBILE",
                 sessionId: currentSessionId
             };
-            const otpResp = await fetch(`${base}/auth/v1/otp/generate`, {
+            
+            const otpResp = await fetchWithTimeout(`${base}/auth/v1/otp/generate`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify(otpGenPayload),
                 mode: "cors"
-            });
-            const otpData = await otpResp.json();
+            }, 15000);
+            
             if (!otpResp.ok) {
-                addConsoleMsg(`❌ OTP send failed: ${JSON.stringify(otpData).substring(0, 120)}`, "error");
-                otpSection.style.display = "none";
-                return;
+                const errData = await otpResp.json();
+                throw new Error(`OTP send failed: ${JSON.stringify(errData).substring(0, 100)}`);
             }
-            addConsoleMsg(`✅ OTP sent successfully to +${mobileFull}. Enter OTP below.`, "success");
+            
+            addConsoleMsg(`✅ OTP sent successfully to +${mobileFull}`, "success");
             otpSentSuccess = true;
+            otpSection.style.display = "block";
             submitOtpBtn.disabled = false;
+            retryNote.style.display = "block";
+            
         } catch (err) {
-            addConsoleMsg(`❌ Network error: ${err.message}`, "error");
-            otpSection.style.display = "none";
+            console.error("Send OTP error:", err);
+            addConsoleMsg(`❌ ${err.message || "Network error. Check internet & try again."}`, "error");
+            retryNote.style.display = "block";
+        } finally {
+            setLoading(sendOtpBtn, false);
+            isLoading = false;
         }
     }
 
-    // Step 3: validate OTP & full registration (basic+detailed) -> on success show "success" else "invalid"
     async function handleValidateOtp() {
-        if (!otpSentSuccess || !currentSessionId) {
-            addConsoleMsg(`⚠️ No active OTP session. Please click 'SEND OTP' first.`, "error");
+        if (isLoading || !otpSentSuccess || !currentSessionId) {
+            addConsoleMsg(`⚠️ No active OTP session. Click 'SEND OTP' first.`, "error");
             return;
         }
+        
         const otpValue = otpInput.value.trim();
         if (!otpValue || otpValue.length < 4) {
             addConsoleMsg(`❌ Invalid OTP format. Enter 4-6 digit code.`, "error");
             return;
         }
-        addConsoleMsg(`🔐 Verifying OTP: ${otpValue} for brand ${currentBrandConfig.brand}...`, "info");
+        
+        isLoading = true;
+        setLoading(submitOtpBtn, true);
+        addConsoleMsg(`🔐 Verifying OTP: ${otpValue}...`, "info");
         
         const base = currentBrandConfig.baseUrl;
         const validatePayload = {
@@ -500,43 +524,46 @@
         };
         
         try {
-            const validateResp = await fetch(`${base}/auth/v1/otp/validate`, {
+            const validateResp = await fetchWithTimeout(`${base}/auth/v1/otp/validate`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
                 body: JSON.stringify(validatePayload),
                 mode: "cors"
-            });
+            }, 15000);
+            
             const validateData = await validateResp.json();
             if (!validateResp.ok) {
-                addConsoleMsg(`❌ OTP validation FAILED! Invalid OTP. Please try again.`, "error");
-                // reset OTP field but keep same flow (allow retry)
+                addConsoleMsg(`❌ INVALID OTP! Please check and try again.`, "error");
                 otpInput.value = "";
-                submitOtpBtn.disabled = false;  // user can try again
+                submitOtpBtn.disabled = false;
+                isLoading = false;
+                setLoading(submitOtpBtn, false);
                 return;
             }
+            
             const token = validateData?.auth?.token;
             if (!token) {
-                addConsoleMsg(`❌ OTP validation failed: token missing in response.`, "error");
+                addConsoleMsg(`❌ OTP validation failed - token missing`, "error");
+                isLoading = false;
+                setLoading(submitOtpBtn, false);
                 return;
             }
+            
             currentAuthToken = token;
             addConsoleMsg(`✅ OTP VALID! Authentication successful.`, "success");
             
-            // generate random details for registration
+            // Generate random profile
             generatedRandom = generateRandomDetails();
-            addConsoleMsg(`🎲 Random profile: ${generatedRandom.firstname} ${generatedRandom.lastname} | ${generatedRandom.email}`, "info");
+            addConsoleMsg(`🎲 Profile: ${generatedRandom.firstname} ${generatedRandom.lastname}`, "info");
             
-            // Proceed to customer registration (basic + detailed)
+            // Register customer
             const customerHeaders = {
-                "Accept": "application/json, text/plain, */*",
+                "Accept": "application/json",
                 "cap_authorization": token,
                 "cap_brand": currentBrandConfig.brand,
                 "cap_device_id": currentBrandConfig.deviceId,
                 "cap_mobile": mobileFull,
-                "Content-Type": "application/json",
-                "Origin": currentBrandConfig.origin,
-                "Referer": `${currentBrandConfig.origin}/`,
-                "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15"
+                "Content-Type": "application/json"
             };
             
             const apiEndpoint = `${base}/${currentBrandConfig.apiPath}`;
@@ -554,20 +581,22 @@
                     }]
                 }
             };
+            
             try {
-                const basicResp = await fetch(apiEndpoint, {
+                const basicResp = await fetchWithTimeout(apiEndpoint, {
                     method: "POST",
                     headers: customerHeaders,
-                    body: JSON.stringify(basicPayload),
-                    mode: "cors"
-                });
+                    body: JSON.stringify(basicPayload)
+                }, 20000);
+                
                 if (!basicResp.ok) {
-                    addConsoleMsg(`⚠️ Basic customer add warning (${basicResp.status}) but continuing...`, "info");
+                    const errText = await basicResp.text();
+                    addConsoleMsg(`⚠️ Basic customer issue: ${basicResp.status}`, "info");
                 } else {
-                    addConsoleMsg(`✅ Basic customer record created.`, "success");
+                    addConsoleMsg(`✅ Basic customer created`, "success");
                 }
-            } catch(e) {
-                addConsoleMsg(`⚠️ Basic customer network issue: ${e.message}`, "error");
+            } catch (e) {
+                addConsoleMsg(`⚠️ Basic customer network issue, continuing...`, "info");
             }
             
             // Detailed customer
@@ -595,34 +624,39 @@
                     }]
                 }
             };
+            
             try {
-                const detailResp = await fetch(apiEndpoint, {
+                const detailResp = await fetchWithTimeout(apiEndpoint, {
                     method: "POST",
                     headers: customerHeaders,
-                    body: JSON.stringify(detailedPayload),
-                    mode: "cors"
-                });
+                    body: JSON.stringify(detailedPayload)
+                }, 20000);
+                
                 const detailData = await detailResp.json();
                 if (!detailResp.ok) {
-                    addConsoleMsg(`❌ Detailed customer registration error: ${JSON.stringify(detailData).substring(0, 150)}`, "error");
+                    addConsoleMsg(`❌ Registration error: ${JSON.stringify(detailData).substring(0, 120)}`, "error");
                 } else {
-                    addConsoleMsg(`✅✅ REGISTRATION SUCCESS! Customer fully registered.`, "success");
-                    addConsoleMsg(`📋 SUMMARY | ${currentBrandConfig.brand} | +${mobileFull} | ${generatedRandom.firstname} ${generatedRandom.lastname} | ${generatedRandom.email}`, "success");
-                    // after success, disable further OTP submit to avoid duplicate
+                    addConsoleMsg(`✅✅ REGISTRATION SUCCESSFUL!`, "success");
+                    addConsoleMsg(`📋 ${currentBrandConfig.brand} | ${mobileFull} | ${generatedRandom.firstname} ${generatedRandom.lastname}`, "success");
                     submitOtpBtn.disabled = true;
                     otpInput.disabled = true;
-                    addConsoleMsg(`✨ Process completed. Refresh or change brand for new test.`, "info");
+                    addConsoleMsg(`✨ Process complete. Refresh or change brand for new test.`, "info");
                 }
             } catch (err) {
-                addConsoleMsg(`❌ Registration network error: ${err.message}`, "error");
+                addConsoleMsg(`❌ Registration failed: ${err.message}`, "error");
             }
             
         } catch (err) {
-            addConsoleMsg(`❌ OTP validation network error: ${err.message}`, "error");
+            console.error("Validate error:", err);
+            addConsoleMsg(`❌ Verification failed: ${err.message || "Network error"}`, "error");
+            otpInput.value = "";
+            submitOtpBtn.disabled = false;
+        } finally {
+            isLoading = false;
+            setLoading(submitOtpBtn, false);
         }
     }
 
-    // Brand switching
     function updateBrandConfig(btnElement) {
         const brand = btnElement.getAttribute("data-brand");
         const apiPath = btnElement.getAttribute("data-apiver");
@@ -631,7 +665,6 @@
         const origin = btnElement.getAttribute("data-origin");
         let baseUrl = "https://apac.api.capillarytech.com";
         if (brand === "CK") baseUrl = "https://apac2.api.capillarytech.com";
-        else baseUrl = "https://apac.api.capillarytech.com";
         
         currentBrandConfig = {
             brand: brand,
@@ -641,13 +674,11 @@
             origin: origin,
             baseUrl: baseUrl
         };
-        // reset all UI
         resetOtpFlow();
         otpSection.style.display = "none";
-        addConsoleMsg(`🔄 Switched to ${brand}`, "info");
-        // enable OTP input if any stale
+        retryNote.style.display = "none";
         otpInput.disabled = false;
-        submitOtpBtn.disabled = true;
+        addConsoleMsg(`🔄 Switched to ${brand}`, "info");
     }
 
     // Event listeners
@@ -663,9 +694,8 @@
     sendOtpBtn.addEventListener("click", handleSendOtp);
     submitOtpBtn.addEventListener("click", handleValidateOtp);
     
-    // initial brand load
     updateBrandConfig(document.querySelector(".brand-btn.active"));
-    addConsoleMsg(`⚙️ Ready | ARROW active | Enter mobile → SEND OTP`, "info");
+    addConsoleMsg(`⚡ Mobile ready | ${new Date().toLocaleTimeString()}`, "info");
 </script>
 </body>
 </html>
